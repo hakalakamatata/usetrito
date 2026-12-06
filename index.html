@@ -438,13 +438,17 @@ newTip();render();renderAdvice();renderPartnerOffers();
 <script>
 let installPrompt=null;
 const installButton=document.getElementById('installApp');
-window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.textContent='＋ Nainstalovat'});
+const installedFlag='setrimLovaky.installed';
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const hideInstallButton=()=>{let installed=false;try{installed=localStorage.getItem(installedFlag)==='1'}catch{};installButton.hidden=isStandalone()||installed||!isIOS};
+hideInstallButton();
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.textContent='＋ Nainstalovat';installButton.hidden=false});
 installButton.addEventListener('click',async()=>{
  if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return}
- const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
- notify(isIOS?'Na iPhonu klepni na Sdílet a potom „Přidat na plochu“.':'V nabídce prohlížeče vyber „Nainstalovat aplikaci“ nebo „Přidat na plochu“.');
+  notify(isIOS?'Na iPhonu klepni na Sdílet a potom „Přidat na plochu“.':'V nabídce prohlížeče vyber „Nainstalovat aplikaci“ nebo „Přidat na plochu“.');
 });
-window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;notify('Aplikace je nainstalovaná.')});
+window.addEventListener('appinstalled',()=>{installPrompt=null;try{localStorage.setItem(installedFlag,'1')}catch{};installButton.hidden=true;notify('Aplikace je nainstalovaná.')});
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
