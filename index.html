@@ -160,6 +160,42 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <style>
 @media(max-width:600px){.top-actions{gap:0}.top-actions .btn{font-size:11px;padding:8px 10px}.privacy-grid{grid-template-columns:1fr}}
 </style>
+<style>
+:root{--bg:#f4f3ec;--paper:#fffefa;--ink:#172e25;--muted:#75837a;--green:#176c50;--pale:#e7f2e7;--line:#e4e8df;--shadow:0 14px 36px #1937290d}
+body{background:radial-gradient(ellipse at 87% 2%,#e6efd9,transparent 28rem),radial-gradient(ellipse at 2% 55%,#f8e9d2,transparent 25rem),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.08px}
+.shell{max-width:1320px;padding:0 30px}
+.top{height:82px;border:0}
+.brand{font-size:21px;letter-spacing:-.9px}
+.mark{width:44px;height:44px;border-radius:15px;box-shadow:0 7px 18px #176c5030}
+.top-actions{gap:15px}.top-actions small{font-size:12px}
+.layout{grid-template-columns:224px minmax(0,1fr);gap:35px;padding-top:24px}
+.sidebar{top:16px;padding:13px;border:1px solid #e8e9e0;border-radius:22px;background:#fffefa;box-shadow:var(--shadow)}
+.nav-label{margin:8px 0 11px 12px}.nav{gap:4px}
+.nav button{padding:12px 13px;border-radius:12px;transition:background .18s,color .18s,transform .18s}
+.nav button.active{background:#e5f1de;color:#1b694b}.nav button:hover{transform:translateX(2px)}
+.side-tip{margin:20px 2px 2px;padding:16px;border:1px solid #e8ecd9;border-radius:15px}
+.content{max-width:990px}.welcome{margin:5px 0 25px;align-items:center}
+.welcome h1,.page-title h1{font-size:clamp(31px,4vw,43px);letter-spacing:-1.9px}
+.welcome p,.page-title p{font-size:14px}
+.date{background:#fffefa;border-color:#e7e8df;color:#617166}
+.stats{gap:14px;margin-bottom:17px}
+.stat,.card{border-color:#e8e9e1;border-radius:20px;box-shadow:0 9px 26px #223a2909}
+.stat{padding:20px 19px;transition:transform .18s,box-shadow .18s}.stat:hover{transform:translateY(-2px);box-shadow:0 14px 30px #223a2912}
+.stat:nth-child(1){background:linear-gradient(145deg,#e5f3df,#f7f8ee)}.stat:nth-child(2){background:linear-gradient(145deg,#fff1dc,#fffaf1)}.stat:nth-child(3){background:linear-gradient(145deg,#eeeafe,#fbfaff)}
+.stat strong{font-size:25px}.card{padding:23px;margin-bottom:16px}
+.goal-card{background:linear-gradient(130deg,#135c43,#103a31);box-shadow:0 15px 32px #164c3623}
+.btn{border-radius:12px;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{box-shadow:0 7px 16px #146b4a20}
+.quick{gap:11px}.quick button{background:#fbfcf8;border-radius:15px;padding:15px;transition:transform .18s,border .18s,background .18s}.quick button:hover{transform:translateY(-2px);border-color:#c8ddc8}
+.page-title{margin:5px 0 24px}.page-title .eyebrow{letter-spacing:1.1px}
+.advice-category-group{padding:15px;border:1px solid #e8e9e1;border-radius:17px;background:#fafbf7}
+.advice-category-head h3{font-size:13px}.advice-category-head span{background:#eaf1e5;padding:5px 9px;border-radius:20px}
+.advice-tile{background:white;border-color:#e8eae2}.advice-tile summary{min-height:67px}.advice-tile summary:focus-visible{outline:3px solid #a8d7b8;outline-offset:-3px}
+.advice-title-row{align-items:flex-end}.privacy-grid>div{border-radius:14px}
+.affiliate-note{padding:13px 15px;background:#f5f6ef;border:1px solid #e8ebdf;border-radius:13px;font-size:12px;line-height:1.55;color:#5a685f}
+.affiliate-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.affiliate-offer{padding:16px;border:1px solid var(--line);border-radius:15px;background:white}.affiliate-offer h3{font-size:14px;margin:0 0 7px}.affiliate-offer p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+@media(max-width:850px){.shell{padding:0 19px}.sidebar{display:none}.layout{grid-template-columns:1fr;gap:15px}.content{max-width:none}}
+@media(max-width:600px){.shell{padding:0 13px}.top{height:68px}.layout{padding-top:16px}.stats{gap:8px}.stat{padding:14px 10px}.stat strong{font-size:19px}.card{padding:17px;border-radius:17px}.welcome h1{font-size:30px}.advice-title-row{align-items:flex-start;flex-direction:column}.affiliate-list{grid-template-columns:1fr}.advice-category-group{padding:12px}}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -224,6 +260,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <div class="chips" id="tipChips"><button class="chip active" data-category="Vše">Vše</button><button class="chip" data-category="Nákupy">Nákupy</button><button class="chip" data-category="Domácnost">Domácnost</button><button class="chip" data-category="Energie">Energie</button><button class="chip" data-category="Rozpočet">Rozpočet</button></div>
 <article class="card advice-feature-card"><div class="advice-feature-head"><div><div class="eyebrow">MALÝ TIP, VELKÝ ROZDÍL</div><h2>Tip, který můžeš zkusit hned</h2></div><span class="advice-spark">✦</span></div><div id="featuredAdvice" class="featured-advice"></div><button class="btn soft sm" id="nextAdvice" type="button">Další náhodný tip ↻</button></article>
 <article class="card"><div class="card-head"><div><h2>Další chytré nápady</h2><p class="sub" id="adviceCount">Vyber si tip, který se ti hodí.</p></div></div><div id="adviceList" class="advice-grid"></div></article>
+<article class="card" id="partnerCard" hidden><div class="card-head"><div><div class="eyebrow">VYBRÁNO S ROZUMEM</div><h2 style="margin-top:7px">Doporučené nástroje</h2><p class="sub">Užitečné služby, které mohou pomoct ušetřit.</p></div><span class="stat-icon">✦</span></div><p class="affiliate-note">Některé odkazy mohou být partnerské. Pokud přes ně službu využiješ, můžeme získat provizi; tvoje cena se tím nemění. Odkazy vždy označujeme.</p><div class="affiliate-list" id="partnerList" style="margin-top:12px"></div></article>
 </section>
 <section class="page" id="privacy">
 <div class="page-title"><div class="eyebrow">JASNĚ A SROZUMITELNĚ</div><h1>Soukromí a tvoje data 🔒</h1><p>Tvoje seznamy a úspory jsou soukromé. Tady je přesně popsáno, jak aplikace pracuje s daty.</p></div>
@@ -234,8 +271,9 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <div><h3>Sdílení aplikace</h3><p>Tlačítko Sdílet posílá pouze adresu aplikace. Nákupní seznam, rozpočet ani úspory se do sdíleného odkazu nevkládají.</p></div>
 <div><h3>Zařízení používá více lidí?</h3><p>Data jsou v profilu prohlížeče. Kdo má přístup ke stejnému profilu na tomto zařízení, může je vidět. Na veřejném nebo sdíleném zařízení si osobní částky neukládej.</p></div>
 <div><h3>Hosting webu</h3><p>Při otevření stránky její poskytovatel hostingu může zpracovat běžné technické údaje o požadavku. Aplikace sama nepoužívá reklamní ani analytické sledování.</p></div>
+<div><h3>Reklama a partnerské odkazy</h3><p>V současné verzi nejsou zapnuté reklamy ani partnerské odkazy. Pokud je přidáme, budou jasně označené a tyto informace i nastavení soukromí předem aktualizujeme.</p></div>
 </div><div class="privacy-tools"><button class="btn danger" id="clearData" type="button">Smazat moje data z tohoto zařízení</button><button class="btn ghost" type="button" data-go="home">Zpět do aplikace</button></div></article>
-<article class="card"><div class="card-head"><div><h2>Kontakt na provozovatele</h2><p class="sub">Před veřejným spuštěním doplň skutečnou identitu nebo název provozovatele a kontaktní e-mail.</p></div></div><div class="privacy-note">KONTAKT K DOPLNĚNÍ: nahraď tento text jménem/názvem provozovatele a e-mailovou adresou, kam mohou lidé napsat ohledně soukromí.</div><p class="privacy-contact">Tato stránka popisuje současnou verzi aplikace. Pokud se přidá účet, synchronizace, analytika nebo odesílání dat na server, zásady bude potřeba upravit.</p></article>
+<article class="card"><div class="card-head"><div><h2>Kontakt na provozovatele</h2><p class="sub">Dotazy k aplikaci, soukromí nebo datům pošli přímo provozovateli.</p></div></div><div class="privacy-grid"><div><h3>Provozovatel</h3><p>Roman Hanyik</p></div><div><h3>E-mail</h3><p><a href="mailto:Hanyik@email.cz">Hanyik@email.cz</a></p></div></div><p class="privacy-contact">Aplikace funguje bez účtu. Pokud v budoucnu přidáme reklamu, analytiku, platby nebo synchronizaci, aktualizujeme informace o datech a příslušná nastavení ještě před zapnutím těchto funkcí.</p></article>
 </section>
 <div class="foot">Tvoje čísla zůstávají v tomto prohlížeči. Šetři si po svém ✿<br><button class="btn ghost sm" type="button" data-go="privacy" style="margin-top:10px">Zásady ochrany soukromí</button></div>
 </main></div></div>
@@ -246,6 +284,8 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <script>
 'use strict';
 const KEY='setrimLovaky.v2',base={items:[],saved:0,goal:0,budget:null,challenge:null};
+// Partner offers are intentionally empty until real approved affiliate links are provided.
+const PARTNER_OFFERS=[];
 let data=load(),category='Vše',toastTimer,featuredTip=null;
 const tips=[
 ['Nákupy','Před nákupem si napiš seznam. Pomůže ti vyhnout se věcem, které vlastně nepotřebuješ.'],
@@ -367,6 +407,12 @@ list.innerHTML=groups.map(group=>`<section class="advice-category-group"><div cl
 document.getElementById('adviceCount').textContent=`${filtered.length} ${filtered.length===1?'tip':'tipů'} v kategorii ${category}`;
 list.innerHTML=rest.map(tipCard).join('')||'<div class="empty">Tohle je jediný tip v kategorii. Zkus jinou kategorii. ✨</div>'
 }
+function renderPartnerOffers(){
+const offers=PARTNER_OFFERS.filter(o=>o&&typeof o.url==='string'&&/^https:\/\//i.test(o.url));
+if(!offers.length)return;
+document.getElementById('partnerList').innerHTML=offers.map(o=>`<article class="affiliate-offer"><h3>${esc(o.title||'Doporučená služba')}</h3><p>${esc(o.description||'')}</p><a class="btn ghost sm" href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">Zjistit více ↗</a></article>`).join('');
+document.getElementById('partnerCard').hidden=false;
+}
 }
 document.getElementById('tipChips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;featuredTip=null;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderAdvice()});
 document.getElementById('nextAdvice').addEventListener('click',()=>renderAdvice(true));
@@ -381,7 +427,7 @@ document.getElementById('clearData').addEventListener('click',()=>{
 if(!confirm('Smazat nákupní seznam, rozpočet, úspory, cíl i výzvu uložené v tomto prohlížeči? Tuto akci nejde vrátit.'))return;
 try{localStorage.removeItem(KEY);localStorage.removeItem('lovakyData');data={...base,items:[]};render();notify('Místní data aplikace byla smazána.')}catch{notify('Data se nepodařilo smazat. Zkus vymazat data webu v nastavení prohlížeče.')}
 });
-newTip();render();renderAdvice();
+newTip();render();renderAdvice();renderPartnerOffers();
 </script>
 </body>
 </html>
