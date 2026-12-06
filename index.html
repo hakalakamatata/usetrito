@@ -132,17 +132,23 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .featured-advice{border-radius:16px;background:#fffefa;border:1px solid #eee8d8;padding:17px;margin-bottom:13px}
 .featured-advice small{display:inline-block;background:#e8f2e3;color:#236044;border-radius:20px;padding:6px 9px;font-size:10px;font-weight:850;text-transform:uppercase}
 .featured-advice p{font-size:15px;line-height:1.65;color:#33483a;margin:12px 0 0;font-weight:650}
-.advice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.advice-tile{border:1px solid #eceee6;background:#fffefa;border-radius:15px;padding:14px;min-width:0}
-.advice-tile:before{content:"✦";display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:#e9f3e5;color:#286747;margin-bottom:10px}
-.advice-tile small{font-size:10px;color:#28704d;font-weight:850;text-transform:uppercase;letter-spacing:.7px}
-.advice-tile p{font-size:12px;line-height:1.6;color:#536258;margin:6px 0 0}
+.advice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.advice-tile{border:1px solid #eceee6;background:#fffefa;border-radius:14px;padding:0;min-width:0;overflow:hidden}
+.advice-tile summary{list-style:none;cursor:pointer;padding:13px 15px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.advice-tile summary::-webkit-details-marker{display:none}
+.advice-tile summary:after{content:"＋";grid-column:2;grid-row:1/3;color:var(--green);font-size:17px;font-weight:700}
+.advice-tile[open] summary:after{content:"−"}
+.advice-tile small{font-size:9px;color:#28704d;font-weight:850;text-transform:uppercase;letter-spacing:.7px}
+.advice-tile summary span{font-size:12px;line-height:1.4;color:#263e30;font-weight:700}
+.advice-tile p{font-size:12px;line-height:1.55;color:#536258;margin:0;padding:0 15px 14px}
+.advice-title-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.advice-title-row .page-title{flex:1;min-width:0}
 .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,15px);background:#164f39;color:white;padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:20;max-width:90%;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .foot{text-align:center;color:#9ba59e;font-size:11px;margin:22px 0}
 .mobile-nav{display:none}
 @media(max-width:850px){.shell{padding:0 18px}.layout{grid-template-columns:1fr;gap:15px;padding-top:20px}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:#153e30f5;backdrop-filter:blur(16px);justify-content:space-around;z-index:10}.mobile-nav button{background:none;border:0;color:#bed3c4;font-size:9px;display:grid;justify-items:center;gap:3px;flex:1;padding:6px 0}.mobile-nav button .ico{font-size:18px}.mobile-nav button.active{color:#eaff8e;font-weight:800}.layout{padding-bottom:100px}}
-@media(max-width:600px){.shell{padding:0 13px}.top{height:63px}.top small{display:none}.layout{padding-top:17px}.welcome h1{font-size:29px}.date{display:none}.stats{gap:7px}.stat{padding:12px 9px;border-radius:16px}.stat-top{font-size:9px;align-items:flex-start}.stat-icon{width:27px;height:27px;font-size:12px}.stat strong{font-size:17px;margin:10px 0 3px}.stat small{font-size:9px}.home-grid{grid-template-columns:1fr;gap:10px}.card{padding:16px;border-radius:18px}.quick{gap:7px}.quick button{padding:11px 8px;font-size:10px}.quick span{font-size:18px}.field-grid{grid-template-columns:1fr;gap:0}.challenge-grid{grid-template-columns:repeat(2,1fr)}.saving-summary{gap:6px}.saving-summary>div{padding:9px 7px}.saving-summary strong{font-size:11px}.challenge-metrics{gap:6px}.challenge-metrics>div{padding:9px 7px}.challenge-metrics strong{font-size:12px}.advice-grid{grid-template-columns:1fr}.page-title h1{font-size:26px}}
+@media(max-width:600px){.shell{padding:0 13px}.top{height:63px}.top small{display:none}.layout{padding-top:17px}.welcome h1{font-size:29px}.date{display:none}.stats{gap:7px}.stat{padding:12px 9px;border-radius:16px}.stat-top{font-size:9px;align-items:flex-start}.stat-icon{width:27px;height:27px;font-size:12px}.stat strong{font-size:17px;margin:10px 0 3px}.stat small{font-size:9px}.home-grid{grid-template-columns:1fr;gap:10px}.card{padding:16px;border-radius:18px}.quick{gap:7px}.quick button{padding:11px 8px;font-size:10px}.quick span{font-size:18px}.field-grid{grid-template-columns:1fr;gap:0}.challenge-grid{grid-template-columns:repeat(2,1fr)}.saving-summary{gap:6px}.saving-summary>div{padding:9px 7px}.saving-summary strong{font-size:11px}.challenge-metrics{gap:6px}.challenge-metrics>div{padding:9px 7px}.challenge-metrics strong{font-size:12px}.advice-grid{grid-template-columns:1fr}.advice-title-row{align-items:flex-start;flex-direction:column}.page-title h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 <style>
@@ -151,7 +157,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><div class="top-actions"><small>Malé kroky. Větší klid v peněžence.</small><button class="btn ghost sm" id="shareApp" type="button">↗ Sdílet aplikaci</button></div></header>
+<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><div class="top-actions"><small>Malé kroky. Větší klid v peněžence.</small><button class="btn ghost sm" type="button" data-share-app>↗ Sdílet aplikaci</button></div></header>
 <div class="layout">
 <aside class="sidebar"><div class="nav-label">HLAVNÍ MENU</div><nav class="nav" aria-label="Hlavní navigace">
 <button class="active" data-page="home"><span class="ico">⌂</span>Přehled</button>
@@ -208,7 +214,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 </section>
 
 <section class="page" id="advice">
-<div class="page-title"><div class="eyebrow">CHYTŘEJŠÍ KAŽDÝ DEN</div><h1>Tipy pro tvoji peněženku ✦</h1><p>Žádná složitá teorie. Jen nápady, které můžeš použít.</p></div>
+<div class="advice-title-row"><div class="page-title"><div class="eyebrow">CHYTŘEJŠÍ KAŽDÝ DEN</div><h1>Tipy pro tvoji peněženku ✦</h1><p>Žádná složitá teorie. Jen nápady, které můžeš použít.</p></div><button class="btn ghost sm" type="button" data-share-app>↗ Sdílet aplikaci</button></div>
 <div class="chips" id="tipChips"><button class="chip active" data-category="Vše">Vše</button><button class="chip" data-category="Nákupy">Nákupy</button><button class="chip" data-category="Domácnost">Domácnost</button><button class="chip" data-category="Energie">Energie</button><button class="chip" data-category="Rozpočet">Rozpočet</button></div>
 <article class="card advice-feature-card"><div class="advice-feature-head"><div><div class="eyebrow">MALÝ TIP, VELKÝ ROZDÍL</div><h2>Tip, který můžeš zkusit hned</h2></div><span class="advice-spark">✦</span></div><div id="featuredAdvice" class="featured-advice"></div><button class="btn soft sm" id="nextAdvice" type="button">Další náhodný tip ↻</button></article>
 <article class="card"><div class="card-head"><div><h2>Další chytré nápady</h2><p class="sub" id="adviceCount">Vyber si tip, který se ti hodí.</p></div></div><div id="adviceList" class="advice-grid"></div></article>
@@ -346,17 +352,17 @@ if(random||!featuredTip||!filtered.includes(featuredTip)){const pool=filtered.fi
 document.getElementById('featuredAdvice').innerHTML=`<small>${esc(featuredTip[0])}</small><p>${esc(featuredTip[1])}</p>`;
 const rest=filtered.filter(t=>t!==featuredTip);
 document.getElementById('adviceCount').textContent=`${filtered.length} ${filtered.length===1?'tip':'tipů'} v této kategorii`;
-document.getElementById('adviceList').innerHTML=rest.map(t=>`<div class="advice-tile"><small>${esc(t[0])}</small><p>${esc(t[1])}</p></div>`).join('')||'<div class="empty">Tohle je jediný tip v kategorii. Zkus jinou kategorii. ✨</div>'
+document.getElementById('adviceList').innerHTML=rest.map(t=>{const cut=t[1].length>46?t[1].slice(0,t[1].lastIndexOf(' ',46))+'…':t[1];return `<details class="advice-tile"><summary><small>${esc(t[0])}</small><span>${esc(cut)}</span></summary><p>${esc(t[1])}</p></details>`}).join('')||'<div class="empty">Tohle je jediný tip v kategorii. Zkus jinou kategorii. ✨</div>'
 }
 document.getElementById('tipChips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;featuredTip=null;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderAdvice()});
 document.getElementById('nextAdvice').addEventListener('click',()=>renderAdvice(true));
 function newTip(){const t=tips[Math.floor(Math.random()*tips.length)];document.getElementById('tipCategory').textContent=t[0];document.getElementById('homeTip').textContent=t[1]}
 document.getElementById('newTip').addEventListener('click',newTip);
-document.getElementById('shareApp').addEventListener('click',async()=>{
+document.querySelectorAll('[data-share-app]').forEach(button=>button.addEventListener('click',async()=>{
 if(location.protocol==='file:')return notify('Odkaz půjde sdílet, až bude aplikace zveřejněná na webu.');
 const url=location.href.split('#')[0],shareData={title:'Šetřím lováky',text:'Mrkni na aplikaci pro chytré nákupy a spoření.',url};
 try{if(navigator.share){await navigator.share(shareData);return}if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);notify('Odkaz na aplikaci je zkopírovaný.');return}window.prompt('Zkopíruj odkaz na aplikaci:',url)}catch(error){if(error.name!=='AbortError')notify('Sdílení se nepovedlo. Zkus odkaz zkopírovat z adresního řádku.')}
-});
+}));
 document.getElementById('clearData').addEventListener('click',()=>{
 if(!confirm('Smazat nákupní seznam, rozpočet, úspory, cíl i výzvu uložené v tomto prohlížeči? Tuto akci nejde vrátit.'))return;
 try{localStorage.removeItem(KEY);localStorage.removeItem('lovakyData');data={...base,items:[]};render();notify('Místní data aplikace byla smazána.')}catch{notify('Data se nepodařilo smazat. Zkus vymazat data webu v nastavení prohlížeče.')}
