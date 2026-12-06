@@ -5,11 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<meta name="description" content="Šetřím lováky – chytře s penězi.">
+<meta name="description" content="Šetřím lováky – chytré nástroje a rady, jak ušetřit peníze.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Šetřím lováky</title>
 <style>
-:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b2a3e;--text:#f4f7fb;--muted:#91a1b7;--green:#42df9b;--line:#28384d;--red:#ff727c}
+:root{--bg:#0b1220;--panel:#141f30;--panel2:#1b2a3e;--text:#f4f7fb;--muted:#91a1b7;--green:#42df9b;--line:#28384d}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;padding-bottom:90px}
 button,input{font:inherit}button{cursor:pointer}
@@ -47,13 +47,11 @@ input:focus{border-color:var(--green)}
 .btn.danger{background:#48252d;color:#ffabb0}
 .result{background:#10372e;border:1px solid #23664f;color:var(--green);padding:14px;border-radius:13px;margin-top:13px;font-weight:800;line-height:1.6}
 .hidden{display:none!important}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#101a29f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom))}
-.nav-inner{width:100%;max-width:650px;display:grid;grid-template-columns:repeat(5,1fr)}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#101a29f5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+.nav-inner{width:100%;max-width:680px;display:grid;grid-template-columns:repeat(6,1fr)}
 .nav button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 1px}
 .nav button span{font-size:20px}
 .nav button.active{color:var(--green);font-weight:850}
-.progress{height:9px;background:#29384b;border-radius:20px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#1fa875,#55edac);border-radius:20px;transition:width .3s}
 .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border-bottom:0}
 .item-main{flex:1;min-width:0}
@@ -61,6 +59,8 @@ input:focus{border-color:var(--green)}
 .item-main small{color:var(--muted);font-size:11px}
 .item-price{font-size:13px;font-weight:800;white-space:nowrap}
 .icon-btn{border:0;background:#26364b;color:var(--text);border-radius:10px;padding:8px 10px}
+.progress{height:9px;background:#29384b;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#1fa875,#55edac);border-radius:20px;transition:width .3s}
 .tip{border-color:#315849;background:linear-gradient(135deg,#142c2a,#142033)}
 .tip-label{color:var(--green);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1px}
 .tip p{font-size:14px;line-height:1.55;margin-bottom:0}
@@ -68,8 +68,17 @@ input:focus{border-color:var(--green)}
 .challenge-option strong,.challenge-option small{display:block}
 .challenge-option small,.muted{color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:20px 5px;font-size:13px}
+.advice-card{background:linear-gradient(145deg,#173e36,#142033);border:1px solid #315849;border-radius:22px;padding:22px;margin:16px 0}
+.advice-category{color:var(--green);font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:1px}
+.advice-number{font-size:12px;color:#b4d9cc;margin-top:18px}
+.advice-title{font-size:22px;font-weight:850;margin:12px 0}
+.advice-text{font-size:15px;line-height:1.7;color:#e3eee9}
+.category-buttons{display:flex;gap:8px;overflow-x:auto;padding:3px 0 12px}
+.category-buttons button{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:9px 13px;background:var(--panel);color:var(--text);font-size:12px}
+.category-buttons button.active{background:#183c34;color:var(--green);border-color:#315849}
 footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 @media(min-width:600px){.app{padding:27px 22px}.grid{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:370px){.nav button{font-size:9px}.nav button span{font-size:18px}}
 </style>
 </head>
 <body>
@@ -101,9 +110,10 @@ footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 <button class="action" data-go="shopping"><span class="emoji">🛒</span><strong>Nákupní seznam</strong><small>Měj nákupy pod kontrolou</small></button>
 <button class="action" data-go="savings"><span class="emoji">💰</span><strong>Moje spoření</strong><small>Sleduj své úspory</small></button>
 <button class="action" data-go="challenges"><span class="emoji">🏆</span><strong>Výzvy</strong><small>Zkus našetřit něco navíc</small></button>
+<button class="action" data-go="advice"><span class="emoji">💡</span><strong>Chytré rady</strong><small>Tipy, jak ušetřit</small></button>
 </div>
 <div class="section-title">Tip pro dnešek</div>
-<div class="card tip"><div class="tip-label">💡 Chytrý tip</div><p id="dailyTip"></p></div>
+<div class="card tip"><div class="tip-label">💡 Chytrý tip</div><p id="dailyTip"></p><button class="btn secondary" data-go="advice">Další rady →</button></div>
 </section>
 
 <section id="tools" class="page hidden">
@@ -155,6 +165,26 @@ footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 <button class="challenge-option" data-challenge="5000" data-name="Velká výzva"><strong>🏆 Velká výzva – 5 000 Kč</strong><small>Pro ty, kteří chtějí pořádnou motivaci</small></button>
 <div class="card"><strong>Jak výzva funguje?</strong><p class="subtitle" style="line-height:1.6;margin:9px 0 0">Vybereš si částku a postupně si ji odkládáš. Každou přidanou úsporu započítáme do svého cíle. Spoř jen tolik, kolik si můžeš dovolit.</p></div>
 </section>
+
+<section id="advice" class="page hidden">
+<h2>Chytré rady 💡</h2>
+<p class="subtitle">Malé změny, které mohou ušetřit skutečné peníze.</p>
+<div class="category-buttons">
+<button class="active" data-category="Vše">Vše</button>
+<button data-category="Nákupy">🛒 Nákupy</button>
+<button data-category="Domácnost">🏠 Domácnost</button>
+<button data-category="Energie">⚡ Energie</button>
+<button data-category="Rozpočet">💰 Rozpočet</button>
+</div>
+<div class="advice-card">
+<div class="advice-category" id="adviceCategory">TIP PRO TEBE</div>
+<div class="advice-title" id="adviceTitle">Jak ušetřit?</div>
+<div class="advice-text" id="adviceText">Načítám radu…</div>
+<div class="advice-number" id="adviceNumber"></div>
+</div>
+<button class="btn" data-action="nextAdvice">💡 Další rada</button>
+<div class="card" style="margin-top:15px"><strong>Malý úkol na dnešek</strong><p class="subtitle" style="line-height:1.6;margin:8px 0 0">Vyber si jednu radu a zkus ji dnes použít. I malá změna se počítá!</p></div>
+</section>
 </main>
 <footer>Šetřím lováky · Chytře s penězi</footer>
 </div>
@@ -165,6 +195,7 @@ footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 <button data-page="shopping"><span>🛒</span>Nákup</button>
 <button data-page="savings"><span>💰</span>Spoření</button>
 <button data-page="challenges"><span>🏆</span>Výzvy</button>
+<button data-page="advice"><span>💡</span>Rady</button>
 </div></nav>
 
 <script>
@@ -181,6 +212,40 @@ let data=loadData();
 const $=id=>document.getElementById(id);
 const money=n=>(Number(n)||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' Kč';
 const val=id=>Number($(id).value);
+
+const advice=[
+['Nákupy','Vezmi si seznam','Před odchodem do obchodu si napiš, co skutečně potřebuješ. Pomůže ti omezit impulzivní nákupy.'],
+['Nákupy','Porovnávej cenu za kilo','Větší balení nemusí být vždy levnější. Sleduj cenu za kilogram nebo litr.'],
+['Nákupy','Nechoď nakupovat hladový','Když máš hlad, snadněji sáhneš po věcech, které jsi původně kupovat nechtěl.'],
+['Nákupy','Pozor na falešné slevy','Porovnej cenu výrobku i v jiných obchodech. Samotná cedulka sleva ještě neznamená výhodný nákup.'],
+['Nákupy','Zkontroluj zásoby','Než vyrazíš nakupovat, podívej se do lednice a spíže. Možná už něco doma máš.'],
+['Nákupy','Zkus privátní značky','Levnější obchodní značky mohou nabídnout podobnou kvalitu jako známé značky. Porovnej složení.'],
+['Nákupy','Naplánuj jídelníček','Naplánuj si několik jídel dopředu a nakup jen suroviny, které opravdu využiješ.'],
+['Nákupy','Využívej mrazák','Přebytky jídla můžeš zamrazit a využít později místo vyhazování.'],
+['Domácnost','Využij zbytky jídla','Ze zbylé zeleniny, rýže nebo těstovin můžeš připravit další jídlo.'],
+['Domácnost','Per s plnou pračkou','Pouštěj pračku, když máš dostatek prádla, ale nepřeplňuj ji.'],
+['Domácnost','Suš prádlo na vzduchu','Když to počasí dovolí, využij sušák místo elektrické sušičky.'],
+['Domácnost','Oprav místo výměny','U drobné závady nejprve zjisti, jestli se věc nedá bezpečně opravit.'],
+['Domácnost','Využij knihovnu','Knihy, časopisy nebo společenské hry si můžeš někde půjčit místo kupování.'],
+['Domácnost','Zkontroluj předplatná','Zruš služby, které nepoužíváš nebo které ti nepřinášejí dostatečnou hodnotu.'],
+['Domácnost','Plánuj větší nákupy','U dražší věci si dej čas na rozmyšlenou a porovnej více nabídek.'],
+['Domácnost','Omez plýtvání vodou','Nenechávej zbytečně téct vodu při čištění zubů nebo mytí nádobí.'],
+['Energie','Zhasínej v prázdné místnosti','Jednoduchý návyk, který může omezit zbytečnou spotřebu elektřiny.'],
+['Energie','Sniž teplotu o kousek','I malé snížení vytápění může pomoci snížit spotřebu. Mysli ale na pohodlí a zdraví.'],
+['Energie','Vypínej zbytečné spotřebiče','Zkontroluj zařízení, která zůstávají zbytečně zapnutá nebo v pohotovostním režimu.'],
+['Energie','Větrej krátce a intenzivně','V zimě je obvykle účinnější krátké důkladné větrání než dlouho pootevřené okno.'],
+['Energie','Vař s pokličkou','Při vaření používej pokličku. Voda se může ohřát rychleji a spotřebuješ méně energie.'],
+['Energie','Zkontroluj tarif elektřiny','Podívej se, jestli máš vhodný tarif a zda se vyplatí porovnat nabídky dodavatelů.'],
+['Rozpočet','Zapisuj si výdaje','Zkus si týden zapisovat, za co utrácíš. Často objevíš výdaje, které tě překvapí.'],
+['Rozpočet','Stanov si týdenní limit','Rozděl si peníze na menší časové úseky. Týdenní rozpočet se může lépe hlídat.'],
+['Rozpočet','Odlož si drobnou částku','Pokud ti to situace dovolí, odlož si po příjmu malou částku stranou.'],
+['Rozpočet','Rozlišuj potřeby a přání','Před nákupem si polož otázku, jestli danou věc opravdu potřebuješ právě teď.'],
+['Rozpočet','Počkej před nákupem','U věcí, které nejsou nutné, zkus počkat 24 hodin. Možná zjistíš, že je vlastně nepotřebuješ.'],
+['Rozpočet','Sleduj pravidelné platby','Projdi si účty a pravidelné platby. Zkontroluj, zda některé služby neplatíš zbytečně.'],
+['Rozpočet','Měj přehled o splatnosti','Zapiš si termíny důležitých plateb, abys předešel zbytečným poplatkům z prodlení.'],
+['Rozpočet','Každá koruna má své místo','Rozděl si příjem na bydlení, jídlo, dopravu a další potřeby. Pomůže ti to vidět, co zbývá.']
+];
+let adviceCategory='Vše',adviceIndex=-1,previousAdvice=-1;
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(data));}
  catch(e){alert('Nepodařilo se uložit data v zařízení.');}
@@ -191,6 +256,7 @@ function showPage(id){
  $(id).classList.remove('hidden');
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='advice'&&adviceIndex===-1)nextAdvice();
  render();
 }
 function result(id,message){
@@ -237,8 +303,22 @@ function startChallenge(amount,name){
  data.challenge={amount,name};save();alert('Výzva „'+name+'“ je aktivní. Držíme palce!');
 }
 function cancelChallenge(){data.challenge=null;save();}
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function nextAdvice(){
+ const choices=advice.map((a,i)=>({a,i})).filter(x=>adviceCategory==='Vše'||x.a[0]===adviceCategory);
+ if(!choices.length)return;
+ let chosen=choices[Math.floor(Math.random()*choices.length)];
+ if(choices.length>1&&chosen.i===previousAdvice)chosen=choices[(choices.findIndex(x=>x.i===chosen.i)+1)%choices.length];
+ adviceIndex=chosen.i;previousAdvice=chosen.i;
+ const a=advice[adviceIndex];
+ $('adviceCategory').textContent='💡 '+a[0];
+ $('adviceTitle').textContent=a[1];
+ $('adviceText').textContent=a[2];
+ $('adviceNumber').textContent='Rada '+(adviceIndex+1)+' z '+advice.length;
+}
+function setCategory(category){
+ adviceCategory=category;
+ document.querySelectorAll('[data-category]').forEach(b=>b.classList.toggle('active',b.dataset.category===category));
+ nextAdvice();
 }
 function render(){
  const total=data.items.reduce((s,i)=>s+(Number(i.price)||0),0);
@@ -268,11 +348,16 @@ function render(){
  const tips=['Před nákupem si napiš seznam. Pomůže ti vyhnout se zbytečným výdajům.','Porovnávej cenu za kilogram nebo litr, nejen cenu balení.','Zkus si každý týden odložit malou částku. I drobné úspory se počítají.','Než něco koupíš, dej si den na rozmyšlenou.','Sleduj akce, ale kupuj jen to, co opravdu potřebuješ.'];
  $('dailyTip').textContent=tips[new Date().getDate()%tips.length];
 }
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 document.addEventListener('click',e=>{
  const go=e.target.closest('[data-go]');
  if(go){showPage(go.dataset.go);return;}
  const page=e.target.closest('[data-page]');
  if(page){showPage(page.dataset.page);return;}
+ const category=e.target.closest('[data-category]');
+ if(category){setCategory(category.dataset.category);return;}
  const action=e.target.closest('[data-action]');
  if(action){
   switch(action.dataset.action){
@@ -283,6 +368,7 @@ document.addEventListener('click',e=>{
    case 'goal':saveGoal();break;
    case 'saving':addSaving();break;
    case 'cancel':cancelChallenge();break;
+   case 'nextAdvice':nextAdvice();break;
   }
   return;
  }
