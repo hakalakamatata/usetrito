@@ -1,0 +1,7 @@
+{
+"name":"UšetřiTo – chytré nákupy","short_name":"UšetřiTo",
+"description":"Kalkulačky, nákupní seznam a přehled úspor.",
+"start_url":"./","scope":"./","display":"standalone",
+"background_color":"#f4f8f5","theme_color":"#126b43",
+"icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
