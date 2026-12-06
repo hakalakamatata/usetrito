@@ -1,49 +1,203 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#126b43"><meta name="description" content="UšetřiTo – chytré nákupy a přehled úspor.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Šetřím lováky</title>title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Šetřím lováky</title>
 <style>
-:root{--g:#126b43;--g2:#e8f5ed;--ink:#17231c;--muted:#69766e;--line:#e2eae4;--bg:#f4f8f5;--white:#fff;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:16px 15px 40px}header{display:flex;align-items:center;gap:11px;padding:8px 0 18px}.logo{width:45px;height:45px;border-radius:15px;background:var(--g);color:white;display:grid;place-items:center;font-size:25px;font-weight:850}h1{font-size:23px;margin:0;letter-spacing:-.5px}.tag{font-size:12px;color:var(--muted)}
-.hero{background:linear-gradient(130deg,#105b39,#26945b);color:white;padding:21px;border-radius:21px;margin-bottom:15px}.hero h2{margin:0 0 5px;font-size:21px}.hero p{margin:0;color:#e3f3e9;font-size:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:13px}.stat small{color:var(--muted)}.stat strong{display:block;color:var(--g);font-size:20px;margin-top:3px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0}.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:11px 5px;font-weight:700;color:var(--muted);font-size:13px}.tab.active{background:var(--g2);border-color:#b9ddc7;color:var(--g)}
-.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px}.card h3{margin:0 0 13px;font-size:18px}
-label{display:block;font-size:13px;font-weight:700;color:#526158;margin:11px 0 5px}input{width:100%;border:1px solid #d6e0d9;border-radius:11px;padding:12px;font:inherit;background:white;color:var(--ink);outline:none}input:focus{border-color:var(--g);box-shadow:0 0 0 3px #126b4318}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;border:0;background:var(--g);color:white;padding:13px;border-radius:11px;font-weight:800;margin-top:14px}.secondary{border:0;background:var(--g2);color:var(--g);padding:11px 14px;border-radius:11px;font-weight:750}
-.result{background:var(--g2);border:1px solid #cce5d5;border-radius:12px;padding:13px;margin-top:13px}.result small{display:block;color:#42634e}.big{font-size:26px;font-weight:850;color:var(--g)}.hidden{display:none!important}.hint{font-size:12px;color:var(--muted);margin:9px 0 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.item{display:flex;justify-content:space-between;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:11px 0}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted)}.remove{border:0;background:#fbeeee;color:var(--red);border-radius:9px;padding:7px 10px}.addrow{display:grid;grid-template-columns:1fr 100px auto;gap:7px;margin-top:10px}.addrow button{border:0;background:var(--g2);color:var(--g);font-weight:800;border-radius:10px;padding:0 12px}.bar{height:9px;background:#edf1ee;border-radius:20px;overflow:hidden;margin-top:8px}.fill{height:100%;background:var(--g);width:0}
-.tip{background:#fff8e7;border:1px solid #f1e2b9;border-radius:14px;padding:15px}.tip b{display:block;margin-bottom:5px}.tip p{margin:0;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:14px}
-@media(max-width:390px){.tab{font-size:12px}.addrow{grid-template-columns:1fr 85px auto}.stats{gap:7px}}
-</style></head>
-<body><main class="wrap">
-<header><div class="logo">U</div><div><h1>UšetřiTo</h1><div class="tag">Chytřejší nákupy. Více peněz v peněžence.</div></div></header>
-<section class="hero"><h2>Každá ušetřená koruna se počítá.</h2><p>Počítej slevy, porovnávej ceny a hlídej si nákupní rozpočet.</p></section>
-<div class="stats"><div class="stat"><small>Ušetřeno podle tvých záznamů</small><strong id="totalSaved">0 Kč</strong></div><div class="stat"><small>Položky v nákupním seznamu</small><strong id="itemCount">0</strong></div></div>
-<nav class="tabs"><button class="tab active" data-tab="discount">Sleva</button><button class="tab" data-tab="compare">Porovnání</button><button class="tab" data-tab="shopping">Nákup</button><button class="tab" data-tab="savings">Úspory</button><button class="tab" data-tab="tips">Tip dne</button></nav>
-<section id="discount" class="panel card"><h3>Kalkulačka slev</h3><div class="grid2"><div><label for="price">Původní cena (Kč)</label><input id="price" type="number" min="0" step=".01" placeholder="499"></div><div><label for="percent">Sleva (%)</label><input id="percent" type="number" min="0" max="100" step=".1" placeholder="30"></div></div><button class="primary" id="calcDiscount">Spočítat</button><div id="discountResult" class="result hidden" aria-live="polite"></div></section>
-<section id="compare" class="panel card hidden"><h3>Co je výhodnější?</h3><p class="hint">Zadej cenu a množství dvou balení (v kg nebo litrech).</p><div class="grid2"><div><label for="p1">Cena A (Kč)</label><input id="p1" type="number" min="0" step=".01" placeholder="49,90"></div><div><label for="q1">Množství A (kg/l)</label><input id="q1" type="number" min="0" step=".001" placeholder="0,5"></div><div><label for="p2">Cena B (Kč)</label><input id="p2" type="number" min="0" step=".01" placeholder="89,90"></div><div><label for="q2">Množství B (kg/l)</label><input id="q2" type="number" min="0" step=".001" placeholder="1"></div></div><button class="primary" id="calcUnit">Porovnat</button><div id="unitResult" class="result hidden" aria-live="polite"></div></section>
-<section id="shopping" class="panel card hidden"><h3>Můj nákupní seznam</h3><label for="limit">Rozpočet na nákup (Kč)</label><input id="limit" type="number" min="0" step=".01" placeholder="1500"><div class="row" style="margin-top:12px"><strong>Celkem: <span id="spent">0 Kč</span></strong><strong>Zbývá: <span id="remaining">0 Kč</span></strong></div><div class="bar"><div class="fill" id="fill"></div></div><div class="addrow"><input id="itemName" placeholder="Co koupit?"><input id="itemPrice" type="number" min="0" step=".01" placeholder="Cena Kč"><button id="addItem">+</button></div><div id="items" aria-live="polite"></div><p class="hint">Seznam se ukládá pouze v tomto zařízení.</p></section>
-<section id="savings" class="panel card hidden"><h3>Zaznamenej svou úsporu</h3><p class="hint">Zapiš, kolik jsi skutečně ušetřil třeba díky slevě nebo výhodnějšímu balení.</p><label for="savingAmount">Ušetřená částka (Kč)</label><input id="savingAmount" type="number" min=".01" step=".01" placeholder="např. 45"><label for="savingNote">Za co jsi ušetřil? (nepovinné)</label><input id="savingNote" maxlength="70" placeholder="např. sleva na prací prášek"><button class="primary" id="addSaving">Přidat úsporu</button><div id="savingList"></div></section>
-<section id="tips" class="panel card hidden"><h3>Tip dne</h3><div class="tip"><b id="tipTitle"></b><p id="tipText"></p></div><p class="hint">Nový tip se zobrazí každý den.</p></section>
-<footer>UšetřiTo · Verze 0.2 · Data zůstávají ve tvém zařízení</footer>
+:root{--bg:#101827;--card:#1b293b;--green:#55e6a5;--muted:#a6b3c5;--white:#f5f8fc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif;padding-bottom:85px}
+header{padding:25px 20px 15px}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--green)}
+header p{color:var(--muted);margin:7px 0}
+main{padding:0 16px;max-width:650px;margin:auto}
+section{display:none}
+section.active{display:block}
+h2{font-size:22px;margin:15px 0}
+.card{background:var(--card);border:1px solid #29394e;border-radius:18px;padding:18px;margin:13px 0}
+.hero{background:linear-gradient(135deg,#193c39,#1b293b);border:1px solid #316b5b}
+.hero strong{font-size:27px;color:var(--green)}
+label{display:block;color:var(--muted);font-size:13px;margin:13px 0 6px}
+input{width:100%;padding:14px;border:1px solid #3b4a60;border-radius:11px;background:#101b2a;color:white;font-size:16px;outline:none}
+button{border:0;border-radius:11px;background:var(--green);color:#10251d;padding:13px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:12px}
+button.secondary{background:#304258;color:white}
+button.danger{background:#59343c;color:white}
+.result{font-size:23px;font-weight:bold;color:var(--green);margin-top:15px}
+.small{color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#142133;border-top:1px solid #304258;display:flex;justify-content:space-around;padding:10px 3px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:8px 5px;margin:0;font-size:11px;flex:1}
+nav button.active{color:var(--green)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #304258}
+.item:last-child{border:0}
+.item button{margin:0;padding:8px 10px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Šetřím <span>lováky.</span></div>
+<p>Každá ušetřená koruna se počítá.</p>
+</header>
+<main>
+
+<section id="home" class="active">
+<div class="card hero">
+<div class="small">Vítej ve své peněžence úspor</div>
+<h2>Šetři chytře. Žij lépe.</h2>
+<strong id="homeSaved">0 Kč</strong>
+<p class="small">Celkové zaznamenané úspory</p>
+</div>
+<div class="card">
+<h2>Tvůj přehled</h2>
+<p>🛒 Položky v nákupním seznamu: <b id="homeItems">0</b></p>
+<p>🎯 Tvůj cíl: <b id="homeGoal">Není nastaven</b></p>
+</div>
+<div class="card">
+<h2>💡 Tip dne</h2>
+<p id="tip"></p>
+<button onclick="newTip()">Další tip</button>
+</div>
+</section>
+
+<section id="discount">
+<h2>🏷️ Kalkulačka slev</h2>
+<div class="card">
+<label>Původní cena (Kč)</label>
+<input id="price" type="number" placeholder="Např. 999">
+<label>Sleva (%)</label>
+<input id="percent" type="number" placeholder="Např. 30">
+<button onclick="discountCalc()">Spočítat slevu</button>
+<div class="result" id="discountResult"></div>
+<div class="small" id="discountInfo"></div>
+</div>
+</section>
+
+<section id="compare">
+<h2>⚖️ Porovnávač cen</h2>
+<div class="card">
+<p class="small">Zadej cenu a množství dvou výrobků. Porovnáme cenu za kilogram, litr nebo jinou jednotku.</p>
+<label>První výrobek – cena (Kč)</label>
+<input id="c1" type="number" placeholder="Cena">
+<label>Množství v gramech nebo mililitrech</label>
+<input id="q1" type="number" placeholder="Např. 500">
+<label>Druhý výrobek – cena (Kč)</label>
+<input id="c2" type="number" placeholder="Cena">
+<label>Množství v gramech nebo mililitrech</label>
+<input id="q2" type="number" placeholder="Např. 750">
+<button onclick="compareCalc()">Porovnat výrobky</button>
+<div class="result" id="compareResult"></div>
+</div>
+</section>
+
+<section id="shopping">
+<h2>🛒 Nákupní seznam</h2>
+<div class="card">
+<label>Název položky</label>
+<input id="itemName" placeholder="Např. Mléko">
+<label>Cena (Kč)</label>
+<input id="itemPrice" type="number" placeholder="Cena">
+<button onclick="addItem()">Přidat do seznamu</button>
+<label>Rozpočet na nákup (Kč)</label>
+<input id="budget" type="number" placeholder="Např. 1500" onchange="save()">
+<div id="shoppingList"></div>
+<div class="result" id="shoppingTotal"></div>
+<div class="small" id="budgetInfo"></div>
+</div>
+</section>
+
+<section id="savings">
+<h2>💰 Moje úspory</h2>
+<div class="card">
+<div class="small">Celkem ušetřeno</div>
+<div class="result" id="totalSaved">0 Kč</div>
+<label>Kolik chceš přidat? (Kč)</label>
+<input id="savingAmount" type="number" placeholder="Např. 100">
+<button onclick="addSaving()">Přidat úsporu</button>
+<label>Tvůj cílový obnos (Kč)</label>
+<input id="goal" type="number" placeholder="Např. 5000" onchange="save()">
+<div id="goalInfo" class="small"></div>
+<button class="secondary" onclick="resetSavings()">Vynulovat úspory</button>
+</div>
+</section>
+
 </main>
+<nav>
+<button class="active" onclick="show('home',this)">⌂<br>Domů</button>
+<button onclick="show('discount',this)">％<br>Slevy</button>
+<button onclick="show('compare',this)">⚖<br>Ceny</button>
+<button onclick="show('shopping',this)">🛒<br>Nákup</button>
+<button onclick="show('savings',this)">💰<br>Úspory</button>
+</nav>
 <script>
-const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('cs-CZ',{style:'currency',currency:'CZK',maximumFractionDigits:2}).format(n);
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
-$('calcDiscount').onclick=()=>{let p=Number($('price').value),d=Number($('percent').value),o=$('discountResult');if($('price').value===''||$('percent').value===''||p<0||d<0||d>100){o.textContent='Zkontroluj cenu a slevu od 0 do 100 %.';o.classList.remove('hidden');return;}let save=p*d/100;o.innerHTML=`<small>Po slevě zaplatíš</small><div class="big">${money(p-save)}</div><small>Ušetříš ${money(save)}</small><button class="secondary" id="saveDiscount" style="margin-top:10px">Zapsat úsporu</button>`;o.classList.remove('hidden');$('saveDiscount').onclick=()=>{addSaving(save,'Sleva při nákupu');};};
-$('calcUnit').onclick=()=>{let p1=+$('p1').value,q1=+$('q1').value,p2=+$('p2').value,q2=+$('q2').value,o=$('unitResult');if(['p1','q1','p2','q2'].some(x=>$(x).value==='')||p1<0||p2<0||q1<=0||q2<=0){o.textContent='Vyplň všechny hodnoty. Množství musí být větší než nula.';o.classList.remove('hidden');return;}let a=p1/q1,b=p2/q2,w=Math.abs(a-b)<.0001?'Obě balení vycházejí stejně.':a<b?'Výhodnější je balení A.':'Výhodnější je balení B.';o.innerHTML=`<div>Cena A: <b>${money(a)} / kg nebo l</b></div><div>Cena B: <b>${money(b)} / kg nebo l</b></div><div class="big" style="font-size:19px;margin-top:8px">${w}</div>`;o.classList.remove('hidden');};
-let items=JSON.parse(localStorage.getItem('ut_items')||'[]'), savings=JSON.parse(localStorage.getItem('ut_savings')||'[]');$('limit').value=localStorage.getItem('ut_limit')||'';
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){let total=items.reduce((s,x)=>s+x.price,0),lim=+$('limit').value||0,saved=savings.reduce((s,x)=>s+x.amount,0);$('spent').textContent=money(total);$('remaining').textContent=money(lim-total);$('remaining').style.color=lim&&total>lim?'#b42318':'inherit';$('fill').style.width=lim?Math.min(100,total/lim*100)+'%':'0%';$('totalSaved').textContent=money(saved);$('itemCount').textContent=items.length;localStorage.setItem('ut_items',JSON.stringify(items));localStorage.setItem('ut_savings',JSON.stringify(savings));localStorage.setItem('ut_limit',$('limit').value);$('items').innerHTML=items.length?items.map((x,i)=>`<div class="item"><div><strong>${esc(x.name)}</strong><small>${money(x.price)}</small></div><button class="remove" data-item="${i}">Odebrat</button></div>`).join(''):'<p class="hint">Seznam je zatím prázdný.</p>';$('savingList').innerHTML=savings.length?'<h3 style="margin-top:18px">Tvoje záznamy</h3>'+savings.map((x,i)=>`<div class="item"><div><strong>${esc(x.note||'Ušetřená částka')}</strong><small>${esc(x.date)}</small></div><div style="text-align:right"><b>${money(x.amount)}</b><br><button class="remove" data-saving="${i}">Smazat</button></div></div>`).join(''):'<p class="hint">Zatím nemáš žádné záznamy.</p>';document.querySelectorAll('[data-item]').forEach(b=>b.onclick=()=>{items.splice(+b.dataset.item,1);render();});document.querySelectorAll('[data-saving]').forEach(b=>b.onclick=()=>{savings.splice(+b.dataset.saving,1);render();});}
-function addSaving(amount,note){if(!(amount>0))return;savings.unshift({amount,note,date:new Date().toLocaleDateString('cs-CZ')});render();$('savingAmount').value='';$('savingNote').value='';}
-$('limit').oninput=render;$('addItem').onclick=()=>{let n=$('itemName').value.trim(),p=+$('itemPrice').value;if(!n||$('itemPrice').value===''||p<0){alert('Vyplň název a cenu položky.');return;}items.push({name:n,price:p});$('itemName').value='';$('itemPrice').value='';render();};
-$('addSaving').onclick=()=>{if($('savingAmount').value===''||+$('savingAmount').value<=0){alert('Zadej částku větší než nula.');return;}addSaving(+$('savingAmount').value,$('savingNote').value.trim());};
-const tips=[['Plánuj nákup předem','Sepiš si seznam a drž se ho. Omezíš impulzivní nákupy.'],['Porovnávej cenu za kilo','Větší balení nemusí být vždy levnější. Vždy porovnej jednotkovou cenu.'],['Pozor na slevy','Sleva je výhodná jen tehdy, když danou věc opravdu potřebuješ.'],['Zkontroluj zásoby doma','Před nákupem se podívej do lednice a spíže, ať nekupuješ to, co už máš.'],['Nastav si limit','Urči si rozpočet ještě před vstupem do obchodu.']];let day=Math.floor(Date.now()/86400000)%tips.length;$('tipTitle').textContent=tips[day][0];$('tipText').textContent=tips[day][1];render();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+const $=id=>document.getElementById(id);
+let data=JSON.parse(localStorage.getItem('lovakyData')||'{"items":[],"saved":0,"goal":0,"budget":0}');
+function save(){
+data.goal=Number($('goal').value||data.goal||0);
+data.budget=Number($('budget').value||data.budget||0);
+localStorage.setItem('lovakyData',JSON.stringify(data));
+render();
+}
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+$(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+function discountCalc(){
+let p=Number($('price').value),s=Number($('percent').value);
+if(p<=0||s<0||s>100){$('discountResult').textContent='Zkontroluj zadané hodnoty.';return}
+let final=p*(1-s/100);
+$('discountResult').textContent=final.toFixed(2)+' Kč';
+$('discountInfo').textContent='Ušetříš '+(p-final).toFixed(2)+' Kč.';
+}
+function compareCalc(){
+let c1=Number($('c1').value),q1=Number($('q1').value),c2=Number($('c2').value),q2=Number($('q2').value);
+if(c1<=0||c2<=0||q1<=0||q2<=0){$('compareResult').textContent='Vyplň všechny hodnoty.';return}
+let a=c1/q1*1000,b=c2/q2*1000;
+$('compareResult').textContent=a<b?'První výrobek je výhodnější.':b<a?'Druhý výrobek je výhodnější.':'Oba vycházejí stejně.';
+$('compareResult').textContent+=' Cena za kg/l: '+a.toFixed(2)+' Kč vs. '+b.toFixed(2)+' Kč.';
+}
+function addItem(){
+let name=$('itemName').value.trim(),price=Number($('itemPrice').value);
+if(!name||price<=0)return;
+data.items.push({name,price});
+$('itemName').value='';$('itemPrice').value='';
+save();
+}
+function removeItem(i){data.items.splice(i,1);save()}
+function addSaving(){
+let n=Number($('savingAmount').value);
+if(n<=0)return;
+data.saved+=n;$('savingAmount').value='';save();
+}
+function resetSavings(){
+if(confirm('Opravdu vynulovat zaznamenané úspory?')){data.saved=0;save()}
+}
+function render(){
+$('homeSaved').textContent=data.saved.toFixed(2)+' Kč';
+$('totalSaved').textContent=data.saved.toFixed(2)+' Kč';
+$('homeItems').textContent=data.items.length;
+$('homeGoal').textContent=data.goal?data.goal+' Kč':'Není nastaven';
+$('goal').value=data.goal||'';
+$('budget').value=data.budget||'';
+$('shoppingList').innerHTML='';
+data.items.forEach((it,i)=>{
+let div=document.createElement('div');div.className='item';
+let span=document.createElement('span');span.textContent=it.name+' – '+it.price.toFixed(2)+' Kč';
+let btn=document.createElement('button');btn.className='danger';btn.textContent='Smazat';btn.onclick=()=>removeItem(i);
+div.append(span,btn);$('shoppingList').append(div);
+});
+let total=data.items.reduce((s,x)=>s+x.price,0);
+$('shoppingTotal').textContent='Celkem: '+total.toFixed(2)+' Kč';
+$('budgetInfo').textContent=data.budget?'Zbývá: '+(data.budget-total).toFixed(2)+' Kč':'Nastav si rozpočet.';
+$('goalInfo').textContent=data.goal?'Do cíle zbývá: '+Math.max(0,data.goal-data.saved).toFixed(2)+' Kč':'Nastav si svůj cíl.';
+}
+const tips=['Porovnávej cenu za kilogram, ne jen cenu balení.','Před nákupem si napiš seznam.','Nechoď nakupovat hladový.','Sleduj cenu výrobku před slevou.','Zkus si každý týden odložit malou částku.','Větší balení nemusí být vždy levnější.'];
+function newTip(){$('tip').textContent=tips[Math.floor(Math.random()*tips.length)]}
+newTip();render();
+</script>
+</body>
+</html>
