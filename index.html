@@ -5,6 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f3eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Šetřím lováky">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="description" content="Šetřím lováky – chytré nákupy, rozpočet a spoření.">
 <title>Šetřím lováky</title>
 <style>
@@ -199,7 +205,7 @@ body{background:radial-gradient(ellipse at 87% 2%,#e6efd9,transparent 28rem),rad
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><div class="top-actions"><small>Malé kroky. Větší klid v peněžence.</small><button class="btn ghost sm" type="button" data-share-app>↗ Sdílet aplikaci</button></div></header>
+<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><div class="top-actions"><small>Malé kroky. Větší klid v peněžence.</small><button class="btn ghost sm" type="button" id="installApp" aria-label="Přidat aplikaci na plochu">＋ Přidat</button><button class="btn ghost sm" type="button" data-share-app>↗ Sdílet aplikaci</button></div></header>
 <div class="layout">
 <aside class="sidebar"><div class="nav-label">HLAVNÍ MENU</div><nav class="nav" aria-label="Hlavní navigace">
 <button class="active" data-page="home"><span class="ico">⌂</span>Přehled</button>
@@ -273,7 +279,7 @@ body{background:radial-gradient(ellipse at 87% 2%,#e6efd9,transparent 28rem),rad
 <div><h3>Hosting webu</h3><p>Při otevření stránky její poskytovatel hostingu může zpracovat běžné technické údaje o požadavku. Aplikace sama nepoužívá reklamní ani analytické sledování.</p></div>
 <div><h3>Reklama a partnerské odkazy</h3><p>V současné verzi nejsou zapnuté reklamy ani partnerské odkazy. Pokud je přidáme, budou jasně označené a tyto informace i nastavení soukromí předem aktualizujeme.</p></div>
 </div><div class="privacy-tools"><button class="btn danger" id="clearData" type="button">Smazat moje data z tohoto zařízení</button><button class="btn ghost" type="button" data-go="home">Zpět do aplikace</button></div></article>
-<article class="card"><div class="card-head"><div><h2>Kontakt na provozovatele</h2><p class="sub">Dotazy k aplikaci nebo soukromí najdeš přes veřejný GitHub profil.</p></div></div><div class="privacy-grid"><div><h3>Provozovatel</h3><p>Roman Hanyik</p></div><div><h3>Kontakt</h3><p><a href="https://github.com/hakalakamatata">GitHub profil ↗</a></p></div></div><p class="privacy-contact">Aplikace funguje bez účtu. Pokud v budoucnu přidáme reklamu, analytiku, platby nebo synchronizaci, aktualizujeme informace o datech a příslušná nastavení ještě před zapnutím těchto funkcí.</p></article>
+<article class="card"><div class="card-head"><div><h2>Kontakt na provozovatele</h2><p class="sub">Dotazy k aplikaci nebo soukromí můžeš poslat přes veřejný GitHub profil.</p></div></div><div class="privacy-grid"><div><h3>Provozovatel</h3><p>Roman Hanyik</p></div><div><h3>Kontakt</h3><p><a href="https://github.com/hakalakamatata" target="_blank" rel="noopener noreferrer">GitHub profil ↗</a></p></div></div><p class="privacy-contact">Aplikace funguje bez účtu. Pokud v budoucnu přidáme reklamu, analytiku, platby nebo synchronizaci, aktualizujeme informace o datech a příslušná nastavení ještě před zapnutím těchto funkcí.</p></article>
 </section>
 <div class="foot">Tvoje čísla zůstávají v tomto prohlížeči. Šetři si po svém ✿<br><button class="btn ghost sm" type="button" data-go="privacy" style="margin-top:10px">Zásady ochrany soukromí</button></div>
 </main></div></div>
@@ -407,12 +413,12 @@ list.innerHTML=groups.map(group=>`<section class="advice-category-group"><div cl
 document.getElementById('adviceCount').textContent=`${filtered.length} ${filtered.length===1?'tip':'tipů'} v kategorii ${category}`;
 list.innerHTML=rest.map(tipCard).join('')||'<div class="empty">Tohle je jediný tip v kategorii. Zkus jinou kategorii. ✨</div>'
 }
+}
 function renderPartnerOffers(){
 const offers=PARTNER_OFFERS.filter(o=>o&&typeof o.url==='string'&&/^https:\/\//i.test(o.url));
 if(!offers.length)return;
 document.getElementById('partnerList').innerHTML=offers.map(o=>`<article class="affiliate-offer"><h3>${esc(o.title||'Doporučená služba')}</h3><p>${esc(o.description||'')}</p><a class="btn ghost sm" href="${esc(o.url)}" target="_blank" rel="sponsored nofollow noopener">Zjistit více ↗</a></article>`).join('');
 document.getElementById('partnerCard').hidden=false;
-}
 }
 document.getElementById('tipChips').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;category=b.dataset.category;featuredTip=null;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x===b));renderAdvice()});
 document.getElementById('nextAdvice').addEventListener('click',()=>renderAdvice(true));
@@ -428,6 +434,18 @@ if(!confirm('Smazat nákupní seznam, rozpočet, úspory, cíl i výzvu uložen�
 try{localStorage.removeItem(KEY);localStorage.removeItem('lovakyData');data={...base,items:[]};render();notify('Místní data aplikace byla smazána.')}catch{notify('Data se nepodařilo smazat. Zkus vymazat data webu v nastavení prohlížeče.')}
 });
 newTip();render();renderAdvice();renderPartnerOffers();
+</script>
+<script>
+let installPrompt=null;
+const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.textContent='＋ Nainstalovat'});
+installButton.addEventListener('click',async()=>{
+ if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;return}
+ const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ notify(isIOS?'Na iPhonu klepni na Sdílet a potom „Přidat na plochu“.':'V nabídce prohlížeče vyber „Nainstalovat aplikaci“ nebo „Přidat na plochu“.');
+});
+window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;notify('Aplikace je nainstalovaná.')});
+if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
