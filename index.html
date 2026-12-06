@@ -8,6 +8,7 @@
 <meta name="description" content="Šetřím lováky – chytré nástroje, nákupní seznam a výzvy pro vaše úspory.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Šetřím lováky</title>
+
 <style>
 :root{
   --bg:#0b1220;--panel:#141f30;--panel2:#1b2a3e;
@@ -24,7 +25,7 @@ body{
 button,input{font:inherit}
 button{cursor:pointer}
 .app{max-width:760px;margin:auto;padding:20px 16px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:10px}
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
   width:45px;height:45px;border-radius:15px;
@@ -33,7 +34,7 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 }
 .brand h1{font-size:19px;margin:0;font-weight:850;letter-spacing:-.5px}
 .brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.pill{background:#183c34;color:var(--green);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800}
+.pill{background:#183c34;color:var(--green);padding:7px 11px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
 h2{font-size:23px;margin:0 0 6px;letter-spacing:-.7px}
 .subtitle{color:var(--muted);font-size:13px;margin:0 0 19px}
 .card{
@@ -53,10 +54,10 @@ h2{font-size:23px;margin:0 0 6px;letter-spacing:-.7px}
 .hero-number{font-size:37px;font-weight:900;letter-spacing:-1.5px;margin:7px 0}
 .hero-note{color:#b4d9cc;font-size:12px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:15px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}
 .stat-icon{font-size:20px;margin-bottom:8px}
 .stat-label{color:var(--muted);font-size:11px}
-.stat-value{font-size:20px;font-weight:850;margin-top:4px}
+.stat-value{font-size:20px;font-weight:850;margin-top:4px;overflow-wrap:anywhere}
 .section-title{font-size:16px;font-weight:850;margin:23px 0 12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .action{
@@ -85,6 +86,7 @@ input:focus{border-color:var(--green)}
 .result{
   background:#10372e;border:1px solid #23664f;color:var(--green);
   padding:14px;border-radius:13px;margin-top:13px;font-weight:800;
+  line-height:1.6;
 }
 .hidden{display:none!important}
 .nav{
@@ -123,7 +125,6 @@ input:focus{border-color:var(--green)}
 .challenge-option small{color:var(--muted)}
 .muted{color:var(--muted)}
 .empty{text-align:center;color:var(--muted);padding:20px 5px;font-size:13px}
-.ad-space{display:none}
 footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 @media(min-width:600px){
   .app{padding:27px 22px}
@@ -132,6 +133,7 @@ footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
 <header>
@@ -335,136 +337,245 @@ footer{text-align:center;color:#64758b;font-size:10px;margin:25px 0 10px}
 </nav>
 
 <script>
+'use strict';
+
 const STORAGE_KEY = 'lovakyData';
-const defaults = {items:[], saved:0, goal:0, budget:0, challenge:null};
+const defaults = {
+  items: [],
+  saved: 0,
+  goal: 0,
+  budget: 0,
+  challenge: null
+};
 
 function loadData(){
   try{
     const old = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    return {...defaults,...old,items:Array.isArray(old.items)?old.items:[]};
-  }catch(e){return {...defaults};}
+    return {
+      ...defaults,
+      ...old,
+      items: Array.isArray(old.items) ? old.items : []
+    };
+  }catch(error){
+    return {...defaults};
+  }
 }
+
 let data = loadData();
 
+function money(value){
+  return (Number(value) || 0).toLocaleString('cs-CZ',{
+    maximumFractionDigits:2
+  }) + ' Kč';
+}
+
+function number(id){
+  const element = document.getElementById(id);
+  return Number(element.value);
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(char){
+    return {
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;',
+      "'":'&#39;'
+    }[char];
+  });
+}
+
 function save(){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  }catch(error){
+    alert('Nepodařilo se uložit data v zařízení.');
+  }
   render();
 }
-function money(n){
-  return (Number(n)||0).toLocaleString('cs-CZ',{maximumFractionDigits:2})+' Kč';
-}
-function number(id){
-  return Number(document.getElementById(id).value);
-}
+
 function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  const page = document.getElementById(id);
+  if(!page) return;
+
+  document.querySelectorAll('.page').forEach(function(section){
+    section.classList.add('hidden');
+  });
+
+  page.classList.remove('hidden');
+
+  document.querySelectorAll('.nav button').forEach(function(button){
+    button.classList.toggle('active',button.dataset.page === id);
+  });
+
   window.scrollTo({top:0,behavior:'smooth'});
   render();
 }
+
 function calculateDiscount(){
-  const price=number('discountPrice'),percent=number('discountPercent');
-  const box=document.getElementById('discountResult');
-  if(price<=0 || percent<0 || percent>100 || !Number.isFinite(price+percent)){
-    box.textContent='Zkontroluj zadané hodnoty.';
+  const price = number('discountPrice');
+  const percent = number('discountPercent');
+  const box = document.getElementById('discountResult');
+
+  if(!Number.isFinite(price) || !Number.isFinite(percent) ||
+     price <= 0 || percent < 0 || percent > 100){
+    box.textContent = 'Zkontroluj zadané hodnoty.';
   }else{
-    const final=price*(1-percent/100);
-    box.innerHTML='Po slevě zaplatíš: <strong>'+money(final)+'</strong><br>Ušetříš: '+money(price-final);
+    const finalPrice = price * (1-percent/100);
+    const saved = price-finalPrice;
+
+    box.innerHTML =
+      'Po slevě zaplatíš: <strong>' + money(finalPrice) +
+      '</strong><br>Ušetříš: ' + money(saved);
   }
+
   box.classList.remove('hidden');
 }
+
 function comparePrices(){
-  const a=number('priceA'),aa=number('amountA'),b=number('priceB'),ba=number('amountB');
-  const box=document.getElementById('compareResult');
-  if(a<=0||aa<=0||b<=0||ba<=0||!Number.isFinite(a+aa+b+ba)){
-    box.textContent='Vyplň všechny čtyři hodnoty správně.';
+  const a = number('priceA');
+  const aa = number('amountA');
+  const b = number('priceB');
+  const ba = number('amountB');
+  const box = document.getElementById('compareResult');
+
+  if(!Number.isFinite(a+aa+b+ba) || a<=0 || aa<=0 || b<=0 || ba<=0){
+    box.textContent = 'Vyplň všechny čtyři hodnoty správně.';
   }else{
-    const x=a/aa*1000,y=b/ba*1000;
-    box.innerHTML='První balení: '+money(x)+' / kg nebo l<br>Druhé balení: '+money(y)+' / kg nebo l<br><br><strong>Výhodnější je '+(x<y?'první':y<x?'druhé':'obojí stejně')+' balení.</strong>';
+    const x = a/aa*1000;
+    const y = b/ba*1000;
+    const winner = x<y ? 'první' : y<x ? 'druhé' : 'obojí stejně';
+
+    box.innerHTML =
+      'První balení: ' + money(x) + ' / kg nebo l<br>' +
+      'Druhé balení: ' + money(y) + ' / kg nebo l<br><br>' +
+      '<strong>Výhodnější je ' + winner + ' balení.</strong>';
   }
+
   box.classList.remove('hidden');
 }
+
 function addItem(){
-  const name=document.getElementById('itemName').value.trim();
-  const price=number('itemPrice');
-  if(!name||!Number.isFinite(price)||price<0){alert('Vyplň název a platnou cenu.');return;}
-  data.items.push({name,price,checked:false});
-  document.getElementById('itemName').value='';
-  document.getElementById('itemPrice').value='';
-  save();
-}
-function removeItem(i){data.items.splice(i,1);save();}
-function toggleItem(i){data.items[i].checked=!data.items[i].checked;save();}
-function saveBudget(){
-  const n=number('budgetInput');
-  if(!Number.isFinite(n)||n<0){alert('Zadej platný rozpočet.');return;}
-  data.budget=n;save();
-}
-function saveGoal(){
-  const n=number('goalInput');
-  if(!Number.isFinite(n)||n<0){alert('Zadej platný cíl.');return;}
-  data.goal=n;save();
-}
-function addSaving(){
-  const n=number('savingAmount');
-  if(!Number.isFinite(n)||n<=0){alert('Zadej částku větší než nula.');return;}
-  data.saved+=n;
-  document.getElementById('savingAmount').value='';
-  save();
-}
-function startChallenge(amount,name){
-  data.challenge={amount,name};
-  save();
-  alert('Výzva „'+name+'“ je aktivní. Držíme palce!');
-}
-function render(){
-  const total=data.items.reduce((s,x)=>s+(Number(x.price)||0),0);
-  const pct=data.goal>0?Math.min(100,data.saved/data.goal*100):0;
-  const left=data.budget-total;
+  const name = document.getElementById('itemName').value.trim();
+  const price = number('itemPrice');
 
-  document.getElementById('homeSaved').textContent=money(data.saved);
-  document.getElementById('homeGoal').textContent=money(data.goal);
-  document.getElementById('homeBudget').textContent=money(data.budget);
-  document.getElementById('homeItems').textContent=data.items.length;
-  document.getElementById('homeProgress').textContent=Math.round(pct)+' %';
-  document.getElementById('homeGoalText').textContent=data.goal>0?'Cíl: '+money(data.goal):'Začni si plnit své cíle.';
-  document.getElementById('homeProgressBar').style.width=pct+'%';
-  document.getElementById('homeProgressText').textContent=data.goal>0?money(data.saved)+' z '+money(data.goal):'Nastav si cíl v sekci Spoření.';
-
-  document.getElementById('savingsTotal').textContent=money(data.saved);
-  document.getElementById('savingsBar').style.width=pct+'%';
-  document.getElementById('savingsProgressText').textContent=data.goal>0?'Splněno '+Math.round(pct)+' % · zbývá '+money(Math.max(0,data.goal-data.saved)):'Nastav si svůj cíl.';
-
-  document.getElementById('budgetInput').value=data.budget||'';
-  document.getElementById('goalInput').value=data.goal||'';
-  document.getElementById('shoppingTotal').textContent=money(total);
-  document.getElementById('budgetLeft').textContent=data.budget>0?money(left):'—';
-  document.getElementById('budgetLeft').style.color=left<0?'var(--red)':'var(--green)';
-
-  const list=document.getElementById('shoppingList');
-  if(!data.items.length){
-    list.innerHTML='<div class="empty">Zatím tu nic nemáš. Přidej první položku. 🛍️</div>';
-  }else{
-    list.innerHTML=data.items.map((item,i)=>`
-      <div class="item">
-        <button class="icon-btn" onclick="toggleItem(${i})">${item.checked?'☑':'◯'}</button>
-        <div class="item-main">
-          <strong style="${item.checked?'text-decoration:line-through;color:var(--muted)':''}">${escapeHTML(item.name)}</strong>
-          <small>${item.checked?'Nakoupeno':'V seznamu'}</small>
-        </div>
-        <div class="item-price">${money(item.price)}</div>
-        <button class="icon-btn" onclick="removeItem(${i})" aria-label="Smazat">✕</button>
-      </div>`).join('');
+  if(!name || !Number.isFinite(price) || price<0){
+    alert('Vyplň název a platnou cenu.');
+    return;
   }
 
-  const challenge=document.getElementById('activeChallenge');
-  if(data.challenge){
-    const c=data.challenge;
-    const cp=c.amount>0?Math.min(100,data.saved/c.amount*100):0;
-    challenge.innerHTML=`
-      <div class="tip-label">Tvoje aktivní výzva</div>
-      <h2 style="margin-top:8px">${escapeHTML(c.name)}</h2>
-      <div class="hero-number" style="font-size:29px">${money(c.amount)}</div>
-      <div class="progress"><div style="width:${cp}%"></div></div>
-     
+  data.items.push({
+    name:name,
+    price:price,
+    checked:false
+  });
+
+  document.getElementById('itemName').value = '';
+  document.getElementById('itemPrice').value = '';
+  save();
+}
+
+function removeItem(index){
+  if(!Number.isInteger(index) || !data.items[index]) return;
+  data.items.splice(index,1);
+  save();
+}
+
+function toggleItem(index){
+  if(!Number.isInteger(index) || !data.items[index]) return;
+  data.items[index].checked = !data.items[index].checked;
+  save();
+}
+
+function saveBudget(){
+  const value = number('budgetInput');
+
+  if(!Number.isFinite(value) || value<0){
+    alert('Zadej platný rozpočet.');
+    return;
+  }
+
+  data.budget = value;
+  save();
+  alert('Rozpočet byl uložen.');
+}
+
+function saveGoal(){
+  const value = number('goalInput');
+
+  if(!Number.isFinite(value) || value<0){
+    alert('Zadej platný cíl.');
+    return;
+  }
+
+  data.goal = value;
+  save();
+  alert('Cíl spoření byl uložen.');
+}
+
+function addSaving(){
+  const value = number('savingAmount');
+
+  if(!Number.isFinite(value) || value<=0){
+    alert('Zadej částku větší než nula.');
+    return;
+  }
+
+  data.saved += value;
+  document.getElementById('savingAmount').value = '';
+  save();
+}
+
+function startChallenge(amount,name){
+  data.challenge = {
+    amount:amount,
+    name:name
+  };
+
+  save();
+  alert('Výzva „' + name + '“ je aktivní. Držíme palce!');
+}
+
+function cancelChallenge(){
+  data.challenge = null;
+  save();
+}
+
+function render(){
+  const total = data.items.reduce(function(sum,item){
+    return sum + (Number(item.price)||0);
+  },0);
+
+  const percent = data.goal>0
+    ? Math.min(100,data.saved/data.goal*100)
+    : 0;
+
+  const left = data.budget-total;
+
+  document.getElementById('homeSaved').textContent = money(data.saved);
+  document.getElementById('homeGoal').textContent = money(data.goal);
+  document.getElementById('homeBudget').textContent = money(data.budget);
+  document.getElementById('homeItems').textContent = data.items.length;
+  document.getElementById('homeProgress').textContent = Math.round(percent)+' %';
+
+  document.getElementById('homeGoalText').textContent =
+    data.goal>0 ? 'Cíl: '+money(data.goal) : 'Začni si plnit své cíle.';
+
+  document.getElementById('homeProgressBar').style.width = percent+'%';
+
+  document.getElementById('homeProgressText').textContent =
+    data.goal>0
+      ? money(data.saved)+' z '+money(data.goal)
+      : 'Nastav si cíl v sekci Spoření.';
+
+  document.getElementById('savingsTotal').textContent = money(data.saved);
+  document.getElementById('savingsBar').style.width = percent+'%';
+
+  document.getElementById('savingsProgressText').textContent =
+    data.goal>0
+      ? 'Splněno '+Math.round(percent)+' % · zbývá '+money(Math.max(0,data.goal-data.saved))
+      : 'Nastav si svůj cíl.';
+
+  document.getElementById('budgetInput').value = data.budget || '';
+  document.getElementB
