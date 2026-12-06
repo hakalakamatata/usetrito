@@ -17,6 +17,7 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 .brand{font-size:20px;font-weight:850;display:flex;align-items:center;gap:12px;letter-spacing:-.7px}
 .mark{width:41px;height:41px;border-radius:14px;background:linear-gradient(145deg,#29a36d,#10563e);color:white;display:grid;place-items:center;font-size:22px;transform:rotate(-6deg)}
 .top small{color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:12px}.privacy-note{padding:13px 15px;border-radius:13px;background:#fff2dc;border:1px solid #f1dfc6;color:#74572e;font-size:12px;line-height:1.55}.privacy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.privacy-grid>div{border:1px solid var(--line);border-radius:15px;background:#fffefa;padding:15px}.privacy-grid h3{margin:0 0 7px;font-size:13px;color:#245b40}.privacy-grid p{margin:0;color:#58665d;font-size:12px;line-height:1.6}.privacy-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}.privacy-contact{font-size:12px;color:var(--muted);line-height:1.6}
 .layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:30px;padding:27px 0 70px}
 .sidebar{position:sticky;top:20px;align-self:start}
 .nav-label,.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--green)}
@@ -144,10 +145,13 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 @media(max-width:600px){.shell{padding:0 13px}.top{height:63px}.top small{display:none}.layout{padding-top:17px}.welcome h1{font-size:29px}.date{display:none}.stats{gap:7px}.stat{padding:12px 9px;border-radius:16px}.stat-top{font-size:9px;align-items:flex-start}.stat-icon{width:27px;height:27px;font-size:12px}.stat strong{font-size:17px;margin:10px 0 3px}.stat small{font-size:9px}.home-grid{grid-template-columns:1fr;gap:10px}.card{padding:16px;border-radius:18px}.quick{gap:7px}.quick button{padding:11px 8px;font-size:10px}.quick span{font-size:18px}.field-grid{grid-template-columns:1fr;gap:0}.challenge-grid{grid-template-columns:repeat(2,1fr)}.saving-summary{gap:6px}.saving-summary>div{padding:9px 7px}.saving-summary strong{font-size:11px}.challenge-metrics{gap:6px}.challenge-metrics>div{padding:9px 7px}.challenge-metrics strong{font-size:12px}.advice-grid{grid-template-columns:1fr}.page-title h1{font-size:26px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<style>
+@media(max-width:600px){.top-actions{gap:0}.top-actions .btn{font-size:11px;padding:8px 10px}.privacy-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="shell">
-<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><small>Malé kroky. Větší klid v peněžence.</small></header>
+<header class="top"><div class="brand"><div class="mark">↗</div>Šetřím lováky</div><div class="top-actions"><small>Malé kroky. Větší klid v peněžence.</small><button class="btn ghost sm" id="shareApp" type="button">↗ Sdílet aplikaci</button></div></header>
 <div class="layout">
 <aside class="sidebar"><div class="nav-label">HLAVNÍ MENU</div><nav class="nav" aria-label="Hlavní navigace">
 <button class="active" data-page="home"><span class="ico">⌂</span>Přehled</button>
@@ -209,7 +213,19 @@ button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus
 <article class="card advice-feature-card"><div class="advice-feature-head"><div><div class="eyebrow">MALÝ TIP, VELKÝ ROZDÍL</div><h2>Tip, který můžeš zkusit hned</h2></div><span class="advice-spark">✦</span></div><div id="featuredAdvice" class="featured-advice"></div><button class="btn soft sm" id="nextAdvice" type="button">Další náhodný tip ↻</button></article>
 <article class="card"><div class="card-head"><div><h2>Další chytré nápady</h2><p class="sub" id="adviceCount">Vyber si tip, který se ti hodí.</p></div></div><div id="adviceList" class="advice-grid"></div></article>
 </section>
-<div class="foot">Tvoje čísla zůstávají v tomto prohlížeči. Šetři si po svém ✿</div>
+<section class="page" id="privacy">
+<div class="page-title"><div class="eyebrow">JASNĚ A SROZUMITELNĚ</div><h1>Soukromí a tvoje data 🔒</h1><p>Tvoje seznamy a úspory jsou soukromé. Tady je přesně popsáno, jak aplikace pracuje s daty.</p></div>
+<article class="card"><div class="card-head"><div><h2>Krátce řečeno</h2><p class="sub">Aplikace funguje bez účtu a bez odesílání tvých finančních údajů autorovi.</p></div><span class="stat-icon">🛡️</span></div><div class="privacy-grid">
+<div><h3>Co se ukládá</h3><p>Název a cena nákupních položek, jejich zaškrtnutí, částka úspor, spořicí cíl, nákupní rozpočet a postup ve výzvě.</p></div>
+<div><h3>Kde se data ukládají</h3><p>V úložišti tohoto prohlížeče na zařízení, kde aplikaci používáš. Aplikace tato data neposílá na vlastní server ani autorovi.</p></div>
+<div><h3>Jak dlouho tam zůstanou</h3><p>Dokud je nesmažeš tlačítkem níže, nevymažeš data webu v prohlížeči nebo neodstraníš úložiště prohlížeče.</p></div>
+<div><h3>Sdílení aplikace</h3><p>Tlačítko Sdílet posílá pouze adresu aplikace. Nákupní seznam, rozpočet ani úspory se do sdíleného odkazu nevkládají.</p></div>
+<div><h3>Zařízení používá více lidí?</h3><p>Data jsou v profilu prohlížeče. Kdo má přístup ke stejnému profilu na tomto zařízení, může je vidět. Na veřejném nebo sdíleném zařízení si osobní částky neukládej.</p></div>
+<div><h3>Hosting webu</h3><p>Při otevření stránky její poskytovatel hostingu může zpracovat běžné technické údaje o požadavku. Aplikace sama nepoužívá reklamní ani analytické sledování.</p></div>
+</div><div class="privacy-tools"><button class="btn danger" id="clearData" type="button">Smazat moje data z tohoto zařízení</button><button class="btn ghost" type="button" data-go="home">Zpět do aplikace</button></div></article>
+<article class="card"><div class="card-head"><div><h2>Kontakt na provozovatele</h2><p class="sub">Před veřejným spuštěním doplň skutečnou identitu nebo název provozovatele a kontaktní e-mail.</p></div></div><div class="privacy-note">KONTAKT K DOPLNĚNÍ: nahraď tento text jménem/názvem provozovatele a e-mailovou adresou, kam mohou lidé napsat ohledně soukromí.</div><p class="privacy-contact">Tato stránka popisuje současnou verzi aplikace. Pokud se přidá účet, synchronizace, analytika nebo odesílání dat na server, zásady bude potřeba upravit.</p></article>
+</section>
+<div class="foot">Tvoje čísla zůstávají v tomto prohlížeči. Šetři si po svém ✿<br><button class="btn ghost sm" type="button" data-go="privacy" style="margin-top:10px">Zásady ochrany soukromí</button></div>
 </main></div></div>
 <nav class="mobile-nav" aria-label="Mobilní navigace">
 <button class="active" data-page="home"><span class="ico">⌂</span>Přehled</button><button data-page="shopping"><span class="ico">▤</span>Nákupy</button><button data-page="savings"><span class="ico">◉</span>Spoření</button><button data-page="tools"><span class="ico">⊞</span>Kalkulačky</button><button data-page="challenges"><span class="ico">✳</span>Výzvy</button><button data-page="advice"><span class="ico">✦</span>Tipy</button>
@@ -336,6 +352,15 @@ document.getElementById('tipChips').addEventListener('click',e=>{const b=e.targe
 document.getElementById('nextAdvice').addEventListener('click',()=>renderAdvice(true));
 function newTip(){const t=tips[Math.floor(Math.random()*tips.length)];document.getElementById('tipCategory').textContent=t[0];document.getElementById('homeTip').textContent=t[1]}
 document.getElementById('newTip').addEventListener('click',newTip);
+document.getElementById('shareApp').addEventListener('click',async()=>{
+if(location.protocol==='file:')return notify('Odkaz půjde sdílet, až bude aplikace zveřejněná na webu.');
+const url=location.href.split('#')[0],shareData={title:'Šetřím lováky',text:'Mrkni na aplikaci pro chytré nákupy a spoření.',url};
+try{if(navigator.share){await navigator.share(shareData);return}if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);notify('Odkaz na aplikaci je zkopírovaný.');return}window.prompt('Zkopíruj odkaz na aplikaci:',url)}catch(error){if(error.name!=='AbortError')notify('Sdílení se nepovedlo. Zkus odkaz zkopírovat z adresního řádku.')}
+});
+document.getElementById('clearData').addEventListener('click',()=>{
+if(!confirm('Smazat nákupní seznam, rozpočet, úspory, cíl i výzvu uložené v tomto prohlížeči? Tuto akci nejde vrátit.'))return;
+try{localStorage.removeItem(KEY);localStorage.removeItem('lovakyData');data={...base,items:[]};render();notify('Místní data aplikace byla smazána.')}catch{notify('Data se nepodařilo smazat. Zkus vymazat data webu v nastavení prohlížeče.')}
+});
 newTip();render();renderAdvice();
 </script>
 </body>
